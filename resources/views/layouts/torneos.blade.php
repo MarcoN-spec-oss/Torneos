@@ -5,14 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('titulo', 'Torneos')</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    @yield('head')
 </head>
 <body>
     <nav class="navbar navbar-dark bg-dark mb-4">
         <div class="container">
             <a class="navbar-brand" href="{{ route('torneos.index') }}">Gestión de Torneos</a>
-            <div class="d-flex gap-2 align-items-center">
+            <div class="d-flex flex-wrap gap-2 align-items-center">
                 @auth
                     <span class="text-white">Hola, {{ Auth::user()->name }}</span>
+                    <a class="btn btn-sm btn-outline-light" href="{{ route('mi-calendario') }}">Mi calendario</a>
                     <a class="btn btn-sm btn-success" href="{{ route('torneos.create') }}">Nuevo torneo</a>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
